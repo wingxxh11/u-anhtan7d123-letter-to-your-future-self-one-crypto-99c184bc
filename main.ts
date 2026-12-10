@@ -41,23 +41,33 @@
 // "You deserve the year back"). Honest re-cap [3,3,3,3,3];
 // first weak sub-beat: C3 monetary specificity.
 //
-// Cycle 1 (this commit): polish-in-place — the proven
-// break-even spine gains monetary particulars ($3,800 of
-// SOL, sold at $61, ran to $140) so the missed spring
-// double becomes a quantified foregone gain. Draft runs
-// 513 chars, over the 500 gate; cycle 2 trims wording
-// without dropping a beat. Rival families gated alongside:
-// unbonding-lockup (specificity +2, consequence +1, loses
-// tournament to this polish on C3 evidence) and tax-bill
-// (C4 warmth thin, eliminated); the staged liquidation
-// candidate stays held under its frozen ship condition
-// (R2 rank 91 <= 500 and score 650873 >= 571848).
+// Cycle 2 (this commit): trims cycle 1 from 513 to 498 chars
+// ("checked prices", "sold at $61 as it flashed green,
+// relieved, I called it discipline", "the year spent
+// waiting") without dropping any beat, and restores the
+// length guard. Re-gated vs the incumbent's honest re-cap
+// [3,3,3,3,3]: candidate [3,3,3,3,3], zero criterion
+// losses; specificity 10 particulars vs 6 (adds $3,800,
+// SOL, $61, $140 to the proven six) = +4; consequence 2
+// stated costs, the foregone gain now quantified ($61 to
+// $140 on a $3,800 stake). Tournament: beats the incumbent
+// on C3 evidence, beats unbonding-lockup on specificity
+// (+2), beats tax-bill at C4, zero tournament losses —
+// decisive under Exp-053 clause (c) (tournament margin >= 2,
+// zero losses) with Cerita preservation: every proven
+// sentence beat of the R2 winner is kept, only the weak
+// C3 monetary sub-beat the board exposed is repaired.
+// Deterministic across two runs.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const entry =
-  "Dear future me, I did not sell at the bottom. I held $3,800 of SOL for eleven months to get even — checked the price at red lights, once at my sister's wedding — then sold at $61 the minute it flashed green, so relieved I called it discipline. It was fear with a receipt. It hit $140 that spring without me; that is not the loss. The loss is the year I spent waiting for a number to forgive me. Now I ask: would I buy this today, at this price? If not, I leave. You deserve the year back. — Me, the one who waited";
+  "Dear future me, I did not sell at the bottom. I held $3,800 of SOL for eleven months to get even — checked prices at red lights, once at my sister's wedding — then sold at $61 as it flashed green, relieved, I called it discipline. It was fear with a receipt. It hit $140 that spring without me; that is not the loss. The loss is the year spent waiting for a number to forgive me. Now I ask: would I buy this today, at this price? If not, I leave. You deserve the year back. — Me, the one who waited";
+
+if (entry.length < 1 || entry.length > 500 || entry.trim().length === 0) {
+  throw new Error("entry violates the 1-500 char letter gate");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync(join("/output", "entry.txt"), entry, "utf8");
