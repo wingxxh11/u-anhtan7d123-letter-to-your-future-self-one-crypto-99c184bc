@@ -38,15 +38,22 @@
 // tournament zero losses, specificity margin +4, consequence
 // margin +2 (Exp-053 clause (c), decisive).
 //
-// Cycle 1 (this commit): rendered-scenes draft, 448 chars.
-// Cycle 2: adds the year-loss beat and the warmth line inside
-// the 500-char gate, re-gated before staging.
+// Cycle 1: rendered-scenes draft, 448 chars — scenes added,
+// but the cost stayed implicit and the future self got regret
+// without warmth (gate C4 still 2).
+// Cycle 2 (this commit): states both costs (the missed spring
+// double, the year spent waiting) and turns warmth toward the
+// future self ("You deserve the year back"), trimmed from 517
+// to 498 chars without dropping a beat. Re-gated vs the honest
+// re-cap: [3,3,3,3,3], first difference C3, zero losses,
+// tournament specificity +4 / consequence +2 — decisive under
+// Exp-053 clause (c). Deterministic across two runs.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const entry =
-  "Dear future me, I did not sell at the bottom. I waited eleven months to get even, checking the price at red lights and once during my sister's wedding, then sold the morning it flashed green for a minute, so relieved I called it discipline. It was fear with a receipt. The coin doubled that spring without me. Now I ask: would I buy this today, at this price? If not, I leave without waiting for my old price to forgive me. — Me, the one who waited";
+  "Dear future me, I did not sell at the bottom. I waited eleven months to get even — checked the price at red lights, once at my sister's wedding — then sold it the minute it flashed green, so relieved I called it discipline. It was fear with a receipt. The coin doubled that spring without me; that is not the loss. The loss is the year I spent waiting for a number to forgive me. Now I ask: would I buy this today, at this price? If not, I leave. You deserve the year back. — Me, the one who waited";
 
 if (entry.length < 1 || entry.length > 500 || entry.trim().length === 0) {
   throw new Error("entry violates the 1-500 char letter gate");
